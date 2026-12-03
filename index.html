@@ -271,11 +271,6 @@
     </div>
 
     <script>
-        // --- ДАННЫЕ ДЛЯ ТЕЛЕГРАМ ---
-        const TG_TOKEN = "8287827338:AAEaIEkNbJuk_6oFR5lEmLCQ0nObVKvpmsg";
-        const TG_CHAT_ID = "7524680591";
-        // ----------------------------
-
         const tasks = [
             "Выпил(а) весь кофе в радиусе 1 км ☕",
             "Посчитал(а) НДС 22% и умер(ла) 💀",
@@ -336,13 +331,10 @@
         function calculateResults() {
             const total = cells.length;
             let activeCount = 0;
-            let activeText = [];
 
             cells.forEach(cell => {
                 if (cell.classList.contains('active')) {
                     activeCount++;
-                    let cleanText = cell.innerText.replace(/\n/g, " ");
-                    activeText.push(cleanText);
                 }
             });
 
@@ -371,29 +363,7 @@
             modalTitle.innerText = title;
             modalMessage.innerText = message;
             showWin();
-
-            // ОТПРАВКА В ТГ
-            sendToTelegram(percentage, activeText);
         }
-
-        function sendToTelegram(percent, items) {
-            let text = `👾 <b>Кто-то прошел Бинго!</b>\n`;
-            text += `📊 Результат: <b>${percent}%</b>\n\n`;
-            text += `✅ <b>Выбрано:</b>\n- ${items.join('\n- ')}`;
-
-            const url = `https://api.telegram.org/bot${TG_TOKEN}/sendMessage`;
-            
-            fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    chat_id: TG_CHAT_ID,
-                    text: text,
-                    parse_mode: 'HTML'
-                })
-            }).catch(err => console.log('Ошибка отправки в ТГ:', err));
-        }
-
         function showWin() {
             modal.style.display = 'flex';
             startConfetti();
